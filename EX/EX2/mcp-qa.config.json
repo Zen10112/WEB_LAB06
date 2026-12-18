@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "web-lab06-ex2-custom": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": {
+        "MCP_TRANSPORT": "stdio"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Extracts structured DOM accessibility trees via browser_snapshot for deterministic WCAG 2.2 AA verification."
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "description": "Captures runtime performance traces (LCP, INP), network waterfall/CORS audits, and browser console errors."
+    }
+  }
+}
