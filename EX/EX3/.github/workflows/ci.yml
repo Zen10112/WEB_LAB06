@@ -1,0 +1,45 @@
+name: EX3 Verification CI Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gates:
+    name: Four-Stage Quality Gates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Gate 1: Static Type Checking
+      - name: Gate 1 — TypeScript Check (tsc --noEmit)
+        run: npm run typecheck
+
+      # Gate 2: Linting & Security Boundaries
+      - name: Gate 2 — ESLint
+        run: npm run lint
+
+      # Gate 3: Vitest Unit & Bug-Reproduction Suite
+      - name: Gate 3 — Vitest Unit Suite
+        run: npm run test
+
+      # Gate 4: Playwright Headless E2E & Accessibility Suite
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Gate 4 — Playwright E2E Suite
+        run: npm run test:e2e
