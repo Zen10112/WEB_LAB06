@@ -1,6 +1,6 @@
-# Prompt Log — WEB-LAB06 (EX0, EX1, EX2)
+# Prompt Log — WEB-LAB06 (EX0, EX1, EX2, EX3)
 
-Tài liệu ghi lại toàn bộ các prompt gốc đã dùng để triển khai `EX/EX0`, `EX/EX1` và `EX/EX2`.
+Tài liệu ghi lại toàn bộ các prompt gốc đã dùng để triển khai các bài thực hành trong thư mục `EX/` (`EX0`, `EX1`, `EX2`, `EX3`).
 
 ---
 
@@ -138,4 +138,53 @@ Kiểm tra lại EX/EX2 theo đề và tạo EX/EX2/AI_FAILURE_AUDIT.md bằng t
 Rà soát nhầm v1 @modelcontextprotocol/sdk, stdout pollution trên stdio, thiếu isError frame, thiếu stopWhen limit hoặc thiếu toolApproval gate.
 Ghi nhận khoảng 3 lỗi AI tiêu biểu nếu thực sự có (kèm code lỗi ban đầu, nguyên nhân, code đã sửa và kết quả xác minh). Tuyệt đối không bịa lỗi, không cố tình tạo lỗi để sửa hoặc giả mạo kết quả test; không có lỗi thì ghi rõ không phát hiện.
 Commit: docs(ex2): complete ai failure audit
+```
+
+---
+
+## EX3 — EX 3.1, EX 3.2 & Sprint 3
+
+### Prompt 3.1 — Khởi tạo Audit Agent & CI Gates Project
+```text
+Đọc đề EX 3.1, EX 3.2, Sprint 3 tôi vừa cung cấp và project-rules.md ở thư mục gốc WEB-LAB06.
+Khởi tạo project độc lập trong folder EX/EX3 với TypeScript, @modelcontextprotocol/server, zod/v4, ESLint, Vitest và Playwright. Tạo EX/EX3/TASK_DECOMPOSITION.md ngắn gọn.
+Có thể tham khảo cấu trúc MCP từ EX/EX2 nhưng không sửa EX/EX0, EX/EX1, EX/EX2 và giữ EX/EX3 chạy độc lập.
+Chỉ khởi tạo cấu trúc và dependencies cần thiết trong EX/EX3, chưa làm chức năng chính.
+Commit: chore(ex3): initialize audit agent and ci gates project
+```
+
+### Prompt 3.2 — Env Leak & WCAG Audit MCP Tools
+```text
+Trong EX/EX3, triển khai TypeScript MCP server với 2 custom tools theo Sprint 3, dùng server.registerTool và trả về structuredContent đúng chuẩn MCP:
+1. check_env_leaks: quét source files tìm hardcoded secrets, file .env chưa gitignore hoặc leaked API keys.
+2. audit_wcag_buttons: quét frontend components kiểm tra phần tử tương tác dùng semantic <button> + aria attributes thay vì clickable <div>.
+Viết test kiểm chứng 2 tool phát hiện được fixture lỗi cố ý (hardcoded secret / clickable div) và trả về isError: true cùng structuredContent, sau đó dọn sạch fixture tạm nếu cần.
+Commit: feat(ex3): implement env leak and wcag audit mcp tools
+```
+
+### Prompt 3.3 — `AGENTS.md` & Four-Stage CI Quality Gates
+```text
+Trong EX/EX3, tạo file EX/EX3/AGENTS.md (mô tả rõ cấu trúc repo root / monorepo scoping) gồm hướng dẫn setup, lệnh test/lint, code style, boundary rules và PR guidelines.
+Tạo GitHub Actions workflow tại EX/EX3/.github/workflows/ci.yml thực thi đủ 4 quality gates:
+1. tsc --noEmit
+2. ESLint
+3. Vitest unit suite (kèm unit test tái hiện lỗi/kiểm thử logic chính)
+4. Playwright E2E suite (kèm test flow cơ bản)
+Commit: ci(ex3): add agents.md and four-stage ci quality gates
+```
+
+### Prompt 3.4 — Verify Local CI Gates & EX3 README
+```text
+Trong EX/EX3, chạy các lệnh kiểm tra CI local (tsc --noEmit, ESLint, Vitest) và báo kết quả thực tế.
+Tạo EX/EX3/README.md ngắn gọn gồm: hướng dẫn chạy audit tools, lệnh chạy CI local, hướng dẫn thực hiện Playwright MCP browser_snapshot audit lên Social Feed (EX/EX0), và bảng ngắn đối chiếu 6 High-Verification Differentiators của EX 3.2 đã áp dụng.
+Không tự chạy browser hoặc giả mạo kết quả Playwright nếu môi trường chưa hỗ trợ.
+Commit: docs(ex3): verify local ci gates and add ex3 documentation
+```
+
+### Prompt 3.5 — AI Failure Audit (EX3)
+```text
+Kiểm tra lại EX/EX3 theo đề và tạo EX/EX3/AI_FAILURE_AUDIT.md bằng tiếng Anh theo 3 tiêu chuẩn: Hallucination Tracking, Engineering Analysis và Verified Manual Fix.
+Rà soát MCP v2 SDK, structuredContent, isError: true, cấu hình CI 4 gates, AGENTS.md và độ chính xác của 2 tool audit.
+Ghi nhận khoảng 3 lỗi AI tiêu biểu nếu thực sự có (kèm code lỗi ban đầu, nguyên nhân, code đã sửa và kết quả xác minh). Tuyệt đối không bịa lỗi, không cố tình tạo lỗi để sửa, không tính fixture test cố ý của Sprint 3 là AI failure; không có lỗi thì ghi rõ không phát hiện.
+Commit: docs(ex3): complete ai failure audit
 ```
